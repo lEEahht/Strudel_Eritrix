@@ -1,0 +1,46 @@
+setcps(140/60/4) 
+//"Do You Rembemba"
+stack(
+  // drums
+  s("bd*4").bank("RolandTR909"),
+  s("~ cp ~ cp").bank("RolandTR909").room(.3),
+  s("[~ oh]*4").bank("RolandTR909").gain(.5),
+  s("hh*16").bank("RolandTR909").gain("[.25 .45]*8").degradeBy(.2),
+
+  s("bd:2!4").duck("3:4:5:6").duckdepth(.8)
+  .lpf(slider(1, 1, 8000))
+  .attack(slider(2, 0, 2, 0.01))._scope(),
+  
+  n(irand(8).segment(16))
+  .scale("f:minor")
+  .trans("<-24>")
+  .s("triangle")
+  .hpf(slider(1))
+  .spectrum(),
+
+ 
+
+    // offbeat bass
+  note("<f1 db1 ab1 ab1>").struct("[~ x]*4").trans("<-12 0>")
+    .s("sawtooth").hpf(slider(1870.8, 100, 2000)).lpq(6).decay(.15).sustain(.3).gain(.8)._pianoroll(),
+
+  chord("<Fm9 Db^7 Ab^7 Ab^7>").voicing().anchor("a5")
+    .struct("~ x ~ x ~ x ~ [x x]")
+    .s("supersaw").decay(.2).sustain(0)
+    .lpf(sine.range(900, 4000).slow(16))
+    .room(.5).delay(.25).gain(.35)._pianoroll(),
+  
+   chord("<Fm9 Db^7 Ab^7 [Eb C7]>").voicing().anchor("a5")
+    .struct("~ x ~ x ~ x ~ [x x]")
+    .s("supersaw").decay(.2).sustain(0)
+    .lpf(sine.range(900, 4000).slow(16))
+    .room(.5).delay(.25).gain(.35),
+
+
+  
+  chord("<Fm9 Db^7 Ab^7 [Eb C7]>").voicing().anchor("a6")
+    .s("supersaw").attack(.4).release(1).room(.8).gain(.2),
+
+  
+ 
+)
